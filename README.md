@@ -1,17 +1,29 @@
 # Zhijian · 至简 — Ready or Not Mod Manager
 
-**Windows x64 · .NET Framework 4.8 · v0.8.6**
+**Windows x64 · .NET Framework 4.8 · v0.8.7**
 
 | Language / 语言 | Single file / 单文件 | With documentation and licenses / 含说明与许可 | Source / 源码 |
 |---|---|---|---|
-| English | [Download EXE](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.8.6/ZhijianRON-0.8.6-EN.exe) | [English ZIP](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.8.6/Zhijian-ReadyOrNot-0.8.6-EN.zip) | [Source ZIP](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.8.6/Zhijian-0.8.6-EN-Source.zip) |
-| 简体中文 | [下载 EXE](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.8.6/ZhijianRON-0.8.6-CN.exe) | [中文 ZIP](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.8.6/Zhijian-ReadyOrNot-0.8.6-CN.zip) | [源码 ZIP](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.8.6/Zhijian-0.8.6-CN-Source.zip) |
+| English | [Download EXE](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.8.7/ZhijianRON-0.8.7-EN.exe) | [English ZIP](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.8.7/Zhijian-ReadyOrNot-0.8.7-EN.zip) | [Source ZIP](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.8.7/Zhijian-0.8.7-EN-Source.zip) |
+| 简体中文 | [下载 EXE](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.8.7/ZhijianRON-0.8.7-CN.exe) | [中文 ZIP](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.8.7/Zhijian-ReadyOrNot-0.8.7-CN.zip) | [源码 ZIP](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.8.7/Zhijian-0.8.7-CN-Source.zip) |
 
-Manage PAK and UE4SS mods, compare conflicting assets, adjust load order and switch profiles. Import loose OGG voice packs, RONBANK native sound-bank loaders, and FMOD `.bank` packs. Download one EXE to a writable folder outside the game. When upgrading, close the previous version and keep the same folder. Verify the game and library paths before deploying.
+Manage PAK and UE4SS mods, install the official UE4SS core, compare conflicting assets, adjust load order and switch profiles. Import loose OGG voice packs, RONBANK native sound-bank loaders, and FMOD `.bank` packs. Download one EXE to a writable folder outside the game. When upgrading, close the previous version and keep the same folder. Verify the game and library paths before deploying.
 
-管理 PAK 和 UE4SS 模组，比较冲突资源、调整加载顺序并切换方案；支持内置语音打包、RONBANK 原生音效库加载器及 FMOD `.bank` 音效包。任选一个语言的 EXE，放在游戏目录外可写的文件夹中。升级时先关闭旧版，沿用原文件夹，部署前核对游戏和模组库路径。
+管理 PAK 和 UE4SS 模组，可直接安装官方 UE4SS 前置核心，比较冲突资源、调整加载顺序并切换方案；支持内置语音打包、RONBANK 原生音效库加载器及 FMOD `.bank` 音效包。任选一个语言的 EXE，放在游戏目录外可写的文件夹中。升级时先关闭旧版，沿用原文件夹，部署前核对游戏和模组库路径。
 
-## 0.8.6 · RONBANK and context-aware menus / RONBANK 与按条目右键菜单
+## 0.8.7 · Managed UE4SS prerequisite core / UE4SS 前置核心安装
+
+- The official `UE4SS_v4.0.0.zip` is now recognized as a **UE4SS prerequisite core**, not rejected as an unknown mod. It is stored in the library and appears with a clear “UE4SS prerequisite core · dwmapi.dll + ue4ss → Win64” description.
+- Enable the core and the script mods together, close the game, then click Deploy. Zhijian installs `dwmapi.dll` directly into `ReadyOrNot\Binaries\Win64` and the complete `ue4ss` directory (`UE4SS.dll`, `UE4SS-settings.ini`, `UE4SS_SDK_Backends`, built-in mods and support files) beneath Win64. Script deployment is allowed in that same run because the core is installed first.
+- A script mod remains blocked when no core is installed or planned. Existing untracked `dwmapi.dll` / `ue4ss` files are never overwritten. The core is tracked separately in `ue4ss.db` with per-file SHA-256 values, verified removal and rollback. It cannot be removed while managed UE4SS scripts remain enabled.
+- Verification: both editions passed the full isolated regression suites. The actual official UE4SS 4.0.0 archive (SHA-256 `251AD0D1381A241750E036F5918CBF2B5D7EC58EBC608CB2DD09D459D0C81E45`, 19 files) was imported, installed, hash-verified and removed in the sandbox; tests also covered combined core + script deployment, blocked core removal, and external-file protection. No in-game load test was performed.
+
+- 官方 `UE4SS_v4.0.0.zip` 现在会被识别为 **UE4SS 前置核心**，不再当成陌生模组拒绝。核心保存在独立模组库中，列表会明确显示“UE4SS 前置核心 · dwmapi.dll + ue4ss → Win64”。
+- 同时勾选核心和脚本模组，关闭游戏后点击“应用部署”。至简会把 `dwmapi.dll` 直接安装到 `ReadyOrNot\Binaries\Win64`，并把完整的 `ue4ss` 目录（`UE4SS.dll`、`UE4SS-settings.ini`、`UE4SS_SDK_Backends`、内置模组及支持文件）装到 Win64 下。核心会先安装，因此同一轮部署允许脚本通过前置检查。
+- 未安装且未勾选核心时，脚本模组仍会被阻止。已有但未由至简托管的 `dwmapi.dll` / `ue4ss` 文件不会被覆盖。核心使用独立的 `ue4ss.db` 逐文件记录 SHA-256，支持核验、回滚和卸载；仍有已部署的 UE4SS 脚本时不能撤回核心。
+- 验证：中英文版均通过完整隔离回归测试。真实官方 UE4SS 4.0.0 压缩包（SHA-256 `251AD0D1381A241750E036F5918CBF2B5D7EC58EBC608CB2DD09D459D0C81E45`，19 个文件）已在沙箱中完成导入、安装、逐一核验与卸载；同时测试了核心与脚本同轮部署、阻止卸载核心及外部文件保护。未进行游戏内实机加载测试。
+
+## Also in 0.8.7 · Previous features retained / 保留的已有能力
 
 ### RONBANK native loader and sound banks / 原生加载器与音效库
 
@@ -29,9 +41,9 @@ Manage PAK and UE4SS mods, compare conflicting assets, adjust load order and swi
 
 ### Context-aware right-click menus / 右键菜单按条目显示
 
-The right-click menu is rebuilt for the selected entry before it opens. **试听阵亡音乐 / Preview death music** appears only on death music packs. **运行 RONBANK 转换器 / Run RONBANK converter** appears only when that entry actually contains `ronbank\ronbank.exe`. Script restore and script-folder actions appear only where applicable, and Uninstall is hidden for converter-only tools. Version 0.8.6 prepares the WPF template and theme brushes before opening, fixing the unstyled pale menu seen in the unreleased 0.8.5 iteration.
+The right-click menu is rebuilt for the selected entry before it opens. **试听阵亡音乐 / Preview death music** appears only on death music packs. **运行 RONBANK 转换器 / Run RONBANK converter** appears only when that entry actually contains `ronbank\ronbank.exe`. Script restore and script-folder actions appear only where applicable, and Uninstall is hidden for converter-only tools. The menu's WPF template and theme brushes are prepared before opening; this styling fix from 0.8.6 is retained.
 
-右键菜单会在打开前按所选条目重新生成。**试听阵亡音乐**只在阵亡音乐包上出现；**运行 RONBANK 转换器**只在条目确实含 `ronbank\ronbank.exe` 时出现。脚本相关操作仅在适用时显示，仅含转换工具时不再显示“卸载”。0.8.6 在打开前准备好 WPF 模板和主题画刷，修复了未公开发布的 0.8.5 迭代中出现的浅色无样式菜单问题。
+右键菜单会在打开前按所选条目重新生成。**试听阵亡音乐**只在阵亡音乐包上出现；**运行 RONBANK 转换器**只在条目确实含 `ronbank\ronbank.exe` 时出现。脚本相关操作仅在适用时显示，仅含转换工具时不再显示“卸载”。菜单会在打开前准备好 WPF 模板和主题画刷，并保留 0.8.6 的样式修复。
 
 ### Still included / 原有能力
 
@@ -41,12 +53,12 @@ PAK, UE4SS Lua/DLL and mixed packages; conflict inspection and load-order tools;
 
 ### Verification / 验证范围
 
-Both editions compiled and passed the full isolated regression suites. The real `ronbank.exe` Converter package was imported as a non-deployed tool in a test library. The official RONBANK loader/bank distribution was not available during this build; native loader and bank deployment paths were verified with isolated test fixtures, not an in-game load test.
+The real `ronbank.exe` Converter package was imported as a non-deployed tool in a test library. The official RONBANK loader/bank distribution was not available during this build; native loader and bank deployment paths were verified with isolated test fixtures, not an in-game load test.
 
-中英文版均已编译并通过完整隔离回归测试。真实的 `ronbank.exe` Converter 包已在测试库中作为非部署工具成功导入。构建时没有官方 RONBANK 加载器/音效库发行包，因此原生加载器与音效库部署路径使用隔离测试样本验证，尚未进行游戏内实机加载测试。
+真实的 `ronbank.exe` Converter 包已在测试库中作为非部署工具成功导入。构建时没有官方 RONBANK 加载器/音效库发行包，因此原生加载器与音效库部署路径使用隔离测试样本验证，尚未进行游戏内实机加载测试。
 
 ## Security / 安全说明
 
-The manager is unsigned. Only deploy trusted mods. UE4SS scripts/DLLs and RONBANK's `dsound.dll` are native or active content that runs with the game; installing this manager does not certify a mod as safe. The English 0.8.1 ZIP previously had a single Bkav Pro detection (1/68); that report does not cover 0.8.6, and no scanner results are claimed for this release. [SHA256SUMS.txt](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.8.6/SHA256SUMS.txt) verifies file integrity only.
+The manager is unsigned. Only deploy trusted mods. The UE4SS core (`dwmapi.dll`, `UE4SS.dll`), UE4SS scripts and RONBANK's `dsound.dll` run native or active code with the game; installing this manager does not certify a mod as safe. The English 0.8.1 ZIP previously had a single Bkav Pro detection (1/68); that report does not cover 0.8.7, and no scanner results are claimed for this release. [SHA256SUMS.txt](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.8.7/SHA256SUMS.txt) verifies file integrity only.
 
-管理器未签名，请仅安装可信模组。UE4SS 脚本/DLL 与 RONBANK 的 `dsound.dll` 会随游戏运行，至简不能替第三方模组的安全背书。旧版英文 0.8.1 压缩包曾有一个 Bkav Pro 检出（1/68），该报告不涵盖 0.8.6，本次也未声称任何扫描结果。校验文件仅用于核对文件完整性。
+管理器未签名，请仅安装可信模组。UE4SS 前置核心（`dwmapi.dll`、`UE4SS.dll`）、UE4SS 脚本及 RONBANK 的 `dsound.dll` 会随游戏运行原生或可执行代码，至简不能替第三方模组的安全背书。旧版英文 0.8.1 压缩包曾有一个 Bkav Pro 检出（1/68），该报告不涵盖 0.8.7，本次也未声称任何扫描结果。校验文件仅用于核对文件完整性。
