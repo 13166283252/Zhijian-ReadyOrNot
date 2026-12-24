@@ -1,17 +1,35 @@
 # Zhijian · 至简 — Ready or Not Mod Manager
 
-**Windows x64 · .NET Framework 4.8 · v0.8.7**
+**Windows x64 · .NET Framework 4.8 · v0.9.0**
 
 | Language / 语言 | Single file / 单文件 | With documentation and licenses / 含说明与许可 | Source / 源码 |
 |---|---|---|---|
-| English | [Download EXE](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.8.7/ZhijianRON-0.8.7-EN.exe) | [English ZIP](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.8.7/Zhijian-ReadyOrNot-0.8.7-EN.zip) | [Source ZIP](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.8.7/Zhijian-0.8.7-EN-Source.zip) |
-| 简体中文 | [下载 EXE](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.8.7/ZhijianRON-0.8.7-CN.exe) | [中文 ZIP](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.8.7/Zhijian-ReadyOrNot-0.8.7-CN.zip) | [源码 ZIP](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.8.7/Zhijian-0.8.7-CN-Source.zip) |
+| English | [Download EXE](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.9.0/ZhijianRON-0.9.0-EN.exe) | [English ZIP](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.9.0/Zhijian-ReadyOrNot-0.9.0-EN.zip) | [Source ZIP](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.9.0/Zhijian-0.9.0-EN-Source.zip) |
+| 简体中文 | [下载 EXE](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.9.0/ZhijianRON-0.9.0-CN.exe) | [中文 ZIP](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.9.0/Zhijian-ReadyOrNot-0.9.0-CN.zip) | [源码 ZIP](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.9.0/Zhijian-0.9.0-CN-Source.zip) |
 
-Manage PAK and UE4SS mods, install the official UE4SS core, compare conflicting assets, adjust load order and switch profiles. Import loose OGG voice packs, RONBANK native sound-bank loaders, and FMOD `.bank` packs. Download one EXE to a writable folder outside the game. When upgrading, close the previous version and keep the same folder. Verify the game and library paths before deploying.
+Manage PAK and UE4SS mods, install the official UE4SS core, compare conflicting assets, adjust load order and switch profiles. Import loose OGG voice packs, RONBANK native sound-bank loaders, and FMOD `.bank` packs. Permanently delete mods and reclaim library and cache space with safe undeploy. Download one EXE to a writable folder outside the game. When upgrading, close the previous version and keep the same folder. Verify the game and library paths before deploying.
 
-管理 PAK 和 UE4SS 模组，可直接安装官方 UE4SS 前置核心，比较冲突资源、调整加载顺序并切换方案；支持内置语音打包、RONBANK 原生音效库加载器及 FMOD `.bank` 音效包。任选一个语言的 EXE，放在游戏目录外可写的文件夹中。升级时先关闭旧版，沿用原文件夹，部署前核对游戏和模组库路径。
+管理 PAK 和 UE4SS 模组，可直接安装官方 UE4SS 前置核心，比较冲突资源、调整加载顺序并切换方案；支持内置语音打包、RONBANK 原生音效库加载器及 FMOD `.bank` 音效包，也可以安全卸载后从硬盘彻底删除模组并回收库与缓存空间。任选一个语言的 EXE，放在游戏目录外可写的文件夹中。升级时先关闭旧版，沿用原文件夹，部署前核对游戏和模组库路径。
 
-## 0.8.7 · Managed UE4SS prerequisite core / UE4SS 前置核心安装
+## 0.9.0 · Permanent deletion and storage cleanup / 硬盘彻底删除与存储清理
+
+Inspired by the smoother storage-care workflow of Zhijian for Helldivers 2, this release adds real delete-from-disk operations to the Ready or Not manager:
+
+- Right-click a mod and choose **“Permanently delete this mod (uninstall and remove from disk)…” / “永久删除此 MOD（从硬盘彻底删除）…”**. If it is deployed, Zhijian first safely undeploys only the files it installed for that mod, then permanently removes the entire library folder, its unreferenced game-drive cache, and stale tag/order/profile entries. It covers PAK, UE4SS scripts, RONBANK loaders/banks, the UE4SS prerequisite core, death-music packs, and tools.
+- A protected prerequisite is not ripped out underneath dependants: deleting the UE4SS core while other deployed scripts still require it is blocked, and the library and game files remain untouched.
+- **“Move to recycle folder (keep local copy)…” / “移到回收目录（保留本地副本）…”** is the softer two-step option. It moves only the library copy to the manager's `Removed` folder so it can be restored manually. **Tools → “Empty recycle folder permanently…” / “清空回收目录（永久删除）…”** then really frees that space. **Tools → Clear unused cache** remains available for unreferenced cache blobs.
+- Permanent deletion is explicit and confirmed with **No as the default**. It bypasses the Windows Recycle Bin and cannot be undone by Zhijian. The original downloaded archive is never deleted. Only a direct child of the current library is accepted; junction/reparse paths and unsafe targets are rejected, and the folder is first renamed to a same-volume holding name before recursive removal so a failed move never leaves a half-claimed mod entry.
+- Verification: both editions compiled and passed the full isolated regression suites with a new `PERMANENT DELETE PASS` scenario. Tests cover undeployed deletion, deployed PAK removal plus cache and metadata cleanup, keeping the original archive, deleting an active script without touching its core, blocking deletion of a core still in use, deleting the core afterwards, and emptying the recycle folder. All deletion tests used generated fixtures in a sandbox; no real user mod or game file was deleted.
+
+这一版参考了绝地潜兵2至简更顺手的存储维护体验，为严阵以待管理器加入真正的硬盘删除能力：
+
+- 右键任意模组选择 **“永久删除此 MOD（从硬盘彻底删除）…”**。如果它已部署，至简会先只撤回自己为该模组安装到游戏里的文件，然后永久删除模组库中的整个文件夹、它对应的非引用游戏盘缓存，以及残留的标签、排序、方案引用。PAK、UE4SS 脚本、RONBANK 加载器与音效库、UE4SS 前置核心、阵亡音乐包和工具条目都适用。
+- 不会拆掉别的模组还依赖的前置：仍有已部署脚本使用 UE4SS 核心时，删除核心会被阻止，库内和游戏文件都保持原样。
+- **“移到回收目录（保留本地副本）…”** 是温和的两步方案：只把库内副本移动到管理器旁的 `Removed` 文件夹，可手动恢复。确认不再需要后，在 **工具 → “清空回收目录（永久删除）…”** 真正释放空间；**工具 → 清理未部署的缓存** 仍可单独清理未引用缓存。
+- 永久删除必须在明确的警告对话框中确认，默认选项为 **否**。它不经过 Windows 回收站，至简也无法撤销；**原下载压缩包永远不会被自动删除**。删除目标只能是当前模组库的直接子条目，含链接/联接的路径和不安全目标会被拒绝；删除前先把目录原子改名到同卷暂存名，避免失败时留下半删除的条目。
+- 验证：中英文版均通过完整隔离回归测试，新增 `PERMANENT DELETE PASS`：覆盖未部署条目直接删除、已部署 PAK 的卸载加缓存与元数据清理、原压缩包保留、删除运行中的脚本而不影响核心、仍有脚本时阻止删除核心、随后删除核心、清空回收目录。所有删除测试只使用沙箱内生成的测试样本，没有删除任何真实用户模组或游戏文件。
+
+## Retained from 0.8.7 · UE4SS prerequisite core / UE4SS 前置核心
 
 - The official `UE4SS_v4.0.0.zip` is now recognized as a **UE4SS prerequisite core**, not rejected as an unknown mod. It is stored in the library and appears with a clear “UE4SS prerequisite core · dwmapi.dll + ue4ss → Win64” description.
 - Enable the core and the script mods together, close the game, then click Deploy. Zhijian installs `dwmapi.dll` directly into `ReadyOrNot\Binaries\Win64` and the complete `ue4ss` directory (`UE4SS.dll`, `UE4SS-settings.ini`, `UE4SS_SDK_Backends`, built-in mods and support files) beneath Win64. Script deployment is allowed in that same run because the core is installed first.
@@ -23,7 +41,7 @@ Manage PAK and UE4SS mods, install the official UE4SS core, compare conflicting 
 - 未安装且未勾选核心时，脚本模组仍会被阻止。已有但未由至简托管的 `dwmapi.dll` / `ue4ss` 文件不会被覆盖。核心使用独立的 `ue4ss.db` 逐文件记录 SHA-256，支持核验、回滚和卸载；仍有已部署的 UE4SS 脚本时不能撤回核心。
 - 验证：中英文版均通过完整隔离回归测试。真实官方 UE4SS 4.0.0 压缩包（SHA-256 `251AD0D1381A241750E036F5918CBF2B5D7EC58EBC608CB2DD09D459D0C81E45`，19 个文件）已在沙箱中完成导入、安装、逐一核验与卸载；同时测试了核心与脚本同轮部署、阻止卸载核心及外部文件保护。未进行游戏内实机加载测试。
 
-## Also in 0.8.7 · Previous features retained / 保留的已有能力
+## Also in 0.9.0 · Previous features retained / 保留的已有能力
 
 ### RONBANK native loader and sound banks / 原生加载器与音效库
 
@@ -59,6 +77,6 @@ The real `ronbank.exe` Converter package was imported as a non-deployed tool in 
 
 ## Security / 安全说明
 
-The manager is unsigned. Only deploy trusted mods. The UE4SS core (`dwmapi.dll`, `UE4SS.dll`), UE4SS scripts and RONBANK's `dsound.dll` run native or active code with the game; installing this manager does not certify a mod as safe. The English 0.8.1 ZIP previously had a single Bkav Pro detection (1/68); that report does not cover 0.8.7, and no scanner results are claimed for this release. [SHA256SUMS.txt](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.8.7/SHA256SUMS.txt) verifies file integrity only.
+The manager is unsigned. Only deploy trusted mods. The UE4SS core (`dwmapi.dll`, `UE4SS.dll`), UE4SS scripts and RONBANK's `dsound.dll` run native or active code with the game; installing this manager does not certify a mod as safe. The English 0.8.1 ZIP previously had a single Bkav Pro detection (1/68); that report does not cover 0.9.0, and no scanner results are claimed for this release. [SHA256SUMS.txt](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.9.0/SHA256SUMS.txt) verifies file integrity only.
 
-管理器未签名，请仅安装可信模组。UE4SS 前置核心（`dwmapi.dll`、`UE4SS.dll`）、UE4SS 脚本及 RONBANK 的 `dsound.dll` 会随游戏运行原生或可执行代码，至简不能替第三方模组的安全背书。旧版英文 0.8.1 压缩包曾有一个 Bkav Pro 检出（1/68），该报告不涵盖 0.8.7，本次也未声称任何扫描结果。校验文件仅用于核对文件完整性。
+管理器未签名，请仅安装可信模组。UE4SS 前置核心（`dwmapi.dll`、`UE4SS.dll`）、UE4SS 脚本及 RONBANK 的 `dsound.dll` 会随游戏运行原生或可执行代码，至简不能替第三方模组的安全背书。旧版英文 0.8.1 压缩包曾有一个 Bkav Pro 检出（1/68），该报告不涵盖 0.9.0，本次也未声称任何扫描结果。校验文件仅用于核对文件完整性。
