@@ -1,17 +1,35 @@
 # Zhijian · 至简 — Ready or Not Mod Manager
 
-**Windows x64 · .NET Framework 4.8 · v0.9.0**
+**Windows x64 · .NET Framework 4.8 · v0.9.1**
 
 | Language / 语言 | Single file / 单文件 | With documentation and licenses / 含说明与许可 | Source / 源码 |
 |---|---|---|---|
-| English | [Download EXE](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.9.0/ZhijianRON-0.9.0-EN.exe) | [English ZIP](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.9.0/Zhijian-ReadyOrNot-0.9.0-EN.zip) | [Source ZIP](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.9.0/Zhijian-0.9.0-EN-Source.zip) |
-| 简体中文 | [下载 EXE](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.9.0/ZhijianRON-0.9.0-CN.exe) | [中文 ZIP](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.9.0/Zhijian-ReadyOrNot-0.9.0-CN.zip) | [源码 ZIP](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.9.0/Zhijian-0.9.0-CN-Source.zip) |
+| English | [Download EXE](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.9.1/ZhijianRON-0.9.1-EN.exe) | [English ZIP](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.9.1/Zhijian-ReadyOrNot-0.9.1-EN.zip) | [Source ZIP](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.9.1/Zhijian-0.9.1-EN-Source.zip) |
+| 简体中文 | [下载 EXE](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.9.1/ZhijianRON-0.9.1-CN.exe) | [中文 ZIP](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.9.1/Zhijian-ReadyOrNot-0.9.1-CN.zip) | [源码 ZIP](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.9.1/Zhijian-0.9.1-CN-Source.zip) |
 
-Manage PAK and UE4SS mods, install the official UE4SS core, compare conflicting assets, adjust load order and switch profiles. Import loose OGG voice packs, RONBANK native sound-bank loaders, and FMOD `.bank` packs. Permanently delete mods and reclaim library and cache space with safe undeploy. Download one EXE to a writable folder outside the game. When upgrading, close the previous version and keep the same folder. Verify the game and library paths before deploying.
+Manage PAK and UE4SS mods, install the official UE4SS core, and import self-contained mods that bundle UE4SS with their own scripts and PAK. Compare conflicting assets, adjust load order and switch profiles. Import loose OGG voice packs, RONBANK native sound-bank loaders, and FMOD `.bank` packs. Permanently delete mods and reclaim library and cache space with safe undeploy. Download one EXE to a writable folder outside the game. When upgrading, close the previous version and keep the same folder. Verify the game and library paths before deploying.
 
-管理 PAK 和 UE4SS 模组，可直接安装官方 UE4SS 前置核心，比较冲突资源、调整加载顺序并切换方案；支持内置语音打包、RONBANK 原生音效库加载器及 FMOD `.bank` 音效包，也可以安全卸载后从硬盘彻底删除模组并回收库与缓存空间。任选一个语言的 EXE，放在游戏目录外可写的文件夹中。升级时先关闭旧版，沿用原文件夹，部署前核对游戏和模组库路径。
+管理 PAK 和 UE4SS 模组，可直接安装官方 UE4SS 前置核心，也能正确导入自带 UE4SS、脚本和 PAK 的整合包。比较冲突资源、调整加载顺序并切换方案；支持内置语音打包、RONBANK 原生音效库加载器及 FMOD `.bank` 音效包，也可以安全卸载后从硬盘彻底删除模组并回收库与缓存空间。任选一个语言的 EXE，放在游戏目录外可写的文件夹中。升级时先关闭旧版，沿用原文件夹，部署前核对游戏和模组库路径。
 
-## 0.9.0 · Permanent deletion and storage cleanup / 硬盘彻底删除与存储清理
+## 0.9.1 · Bundled UE4SS mods correctly recognized / 自带 UE4SS 的整合包识别修复
+
+Version 0.9.0 added UE4SS core installation, but its classifier mistook an archive that bundles the core together with custom mods for a pure core package. This mainly affected FaceDirector v10, whose archive contains `dwmapi.dll`, `ue4ss`, `Mods/FaceDirector`, and its own PAK.
+
+- 0.9.1 distinguishes the bundled runtime from custom script folders. Fresh import now stores FaceDirector under the normal `ue4ss/Mods/FaceDirector` library layout together with `pakchunk99-FaceDirectorV9_175_P.pak`; the bundled `dwmapi.dll` / `UE4SS.dll` are not misclassified as the mod itself.
+- If a usable UE4SS is already installed (including the loader supplied by Zhijian's death-music integration or a manually managed official install), the bundled loader is ignored and the existing files are left untouched. The script and its PAK are deployed normally.
+- If no core is installed, the bundled script still reports the missing prerequisite rather than overwriting anything. Import the official `UE4SS_v4.0.0.zip` separately as the prerequisite core, then deploy it together with FaceDirector. This release does not silently install a bundled core over an unknown existing loader.
+- Entries already imported by 0.9.0 into the wrong layout are detected and shown as **“Re-import required / 需重新导入”**. They are not deployed as a huge fake core. Permanently delete that old, undeployed entry, then import the original FaceDirector archive again with 0.9.1.
+- Verification: the real FaceDirector v10.0.0 archive was imported in an isolated library and classified as a normal UE4SS mod plus one PAK; its 1,086 FaceDirector files were preserved under `Mods/FaceDirector`. Tests also covered a clean game with separately installed core, reuse of an existing core without overwriting it, and blocking legacy misimports. Both Chinese and English regression suites passed. The real user library was not modified during the build.
+
+0.9.0 新增了 UE4SS 前置核心安装，但会把“UE4SS 核心 + 自定义模组”的整合包误判成纯核心包，主要受影响的是 FaceDirector v10：它的压缩包同时包含 `dwmapi.dll`、`ue4ss`、`Mods/FaceDirector` 和自己的 PAK。
+
+- 0.9.1 会区分自带运行时和真正的自定义脚本目录。重新导入后，FaceDirector 会按普通 UE4SS 模组保存到库内 `ue4ss/Mods/FaceDirector`，同时保留 `pakchunk99-FaceDirectorV9_175_P.pak`；不再把整包误当成一个核心条目。
+- 如果游戏里已经有可用的 UE4SS（包括至简阵亡音乐功能装好的加载器，或手工安装的官方版本），会直接复用且不改动现有 `dwmapi.dll`、设置或脚本运行环境，只部署 FaceDirector 脚本和 PAK。
+- 如果游戏里没有核心，仍会明确提示缺少 UE4SS 前置；请单独导入官方 `UE4SS_v4.0.0.zip` 作为前置核心，再与 FaceDirector 一起部署。本版不会用整合包里的核心去覆盖来源不明的现有加载器。
+- 0.9.0 已经误收进错误目录的旧条目会被标记为 **“需重新导入”**，不能作为纯核心部署。请右键永久删除该未部署的旧条目，然后用 0.9.1 重新导入原始 FaceDirector 压缩包。
+- 验证：真实 FaceDirector v10.0.0 压缩包已在隔离库中成功导入为普通 UE4SS 模组加一个 PAK，`Mods/FaceDirector` 下的 1,086 个文件完整保留；同时测试了无核心时阻止部署、独立安装官方核心后组合部署、复用已有外部核心且不覆盖文件，以及旧版误收条目的阻止与重新导入提示。中英文完整回归均通过；构建过程未改动真实用户模组库。
+
+## Also in 0.9.1 · Permanent deletion and storage cleanup / 保留的硬盘彻底删除与存储清理
 
 Inspired by the smoother storage-care workflow of Zhijian for Helldivers 2, this release adds real delete-from-disk operations to the Ready or Not manager:
 
@@ -41,7 +59,7 @@ Inspired by the smoother storage-care workflow of Zhijian for Helldivers 2, this
 - 未安装且未勾选核心时，脚本模组仍会被阻止。已有但未由至简托管的 `dwmapi.dll` / `ue4ss` 文件不会被覆盖。核心使用独立的 `ue4ss.db` 逐文件记录 SHA-256，支持核验、回滚和卸载；仍有已部署的 UE4SS 脚本时不能撤回核心。
 - 验证：中英文版均通过完整隔离回归测试。真实官方 UE4SS 4.0.0 压缩包（SHA-256 `251AD0D1381A241750E036F5918CBF2B5D7EC58EBC608CB2DD09D459D0C81E45`，19 个文件）已在沙箱中完成导入、安装、逐一核验与卸载；同时测试了核心与脚本同轮部署、阻止卸载核心及外部文件保护。未进行游戏内实机加载测试。
 
-## Also in 0.9.0 · Previous features retained / 保留的已有能力
+## Also in 0.9.1 · Previous features retained / 保留的已有能力
 
 ### RONBANK native loader and sound banks / 原生加载器与音效库
 
@@ -77,6 +95,6 @@ The real `ronbank.exe` Converter package was imported as a non-deployed tool in 
 
 ## Security / 安全说明
 
-The manager is unsigned. Only deploy trusted mods. The UE4SS core (`dwmapi.dll`, `UE4SS.dll`), UE4SS scripts and RONBANK's `dsound.dll` run native or active code with the game; installing this manager does not certify a mod as safe. The English 0.8.1 ZIP previously had a single Bkav Pro detection (1/68); that report does not cover 0.9.0, and no scanner results are claimed for this release. [SHA256SUMS.txt](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.9.0/SHA256SUMS.txt) verifies file integrity only.
+The manager is unsigned. Only deploy trusted mods. The UE4SS core (`dwmapi.dll`, `UE4SS.dll`), UE4SS scripts and RONBANK's `dsound.dll` run native or active code with the game; installing this manager does not certify a mod as safe. The English 0.8.1 ZIP previously had a single Bkav Pro detection (1/68); that report does not cover 0.9.1, and no scanner results are claimed for this release. [SHA256SUMS.txt](https://github.com/13166283252/Zhijian-ReadyOrNot/releases/download/v0.9.1/SHA256SUMS.txt) verifies file integrity only.
 
-管理器未签名，请仅安装可信模组。UE4SS 前置核心（`dwmapi.dll`、`UE4SS.dll`）、UE4SS 脚本及 RONBANK 的 `dsound.dll` 会随游戏运行原生或可执行代码，至简不能替第三方模组的安全背书。旧版英文 0.8.1 压缩包曾有一个 Bkav Pro 检出（1/68），该报告不涵盖 0.9.0，本次也未声称任何扫描结果。校验文件仅用于核对文件完整性。
+管理器未签名，请仅安装可信模组。UE4SS 前置核心（`dwmapi.dll`、`UE4SS.dll`）、UE4SS 脚本及 RONBANK 的 `dsound.dll` 会随游戏运行原生或可执行代码，至简不能替第三方模组的安全背书。旧版英文 0.8.1 压缩包曾有一个 Bkav Pro 检出（1/68），该报告不涵盖 0.9.1，本次也未声称任何扫描结果。校验文件仅用于核对文件完整性。
